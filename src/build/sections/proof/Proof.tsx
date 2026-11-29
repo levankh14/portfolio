@@ -108,8 +108,9 @@ export function Proof({ lay, live }: SectionProps) {
                       </h3>
                       <p className="pw-body">{p.body}</p>
                       <dl className="pw-meta">
-                        {p.meta.map(([k, v]) => (
-                          <div key={k}>
+                        {/* Role, then the studio it came through, then the rest */}
+                        {(p.via ? [p.meta[0], ['Via', p.via] as const, ...p.meta.slice(1)] : p.meta).map(([k, v]) => (
+                          <div key={k} className={k === 'Via' ? 'is-via' : undefined}>
                             <dt>{k}</dt>
                             <dd>{v}</dd>
                           </div>

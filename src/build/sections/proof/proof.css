@@ -205,6 +205,10 @@
   font-size: 14px;
   color: var(--pw-ink);
 }
+/* the studio the work came through: the one value in the meta that carries weight */
+.pw-meta .is-via dd {
+  font-weight: 600;
+}
 .pw-link {
   display: inline-flex;
   gap: 6px;

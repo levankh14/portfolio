@@ -139,6 +139,9 @@ export interface WorkProject {
   tint: string
   body: string
   meta: readonly (readonly [string, string])[]
+  /** the studio or company the work was done through: its own "Via" row,
+   *  right after Role (meta[0] is the Role row whenever this is set) */
+  via?: string
   link?: { label: string; href: string }
   media: readonly WorkMedia[]
 }
@@ -159,6 +162,7 @@ export const WORK: readonly WorkProject[] = [
       ['Role', 'Senior UX Designer'],
       ['Platforms', 'TV, mobile, desktop'],
     ],
+    via: 'Contrast\u00a0UX',
     link: { label: 'dazn.com', href: 'https://www.dazn.com/en-ES/welcome' },
     media: [
       m('tv', 1600, 894, ['dazn-0', 'DAZN on TV: the home screen with live football']),
@@ -181,7 +185,11 @@ export const WORK: readonly WorkProject[] = [
     tint: '#8ed11a',
     name: 'toeic.pal',
     body: 'Spoken-English practice with a personal AI tutor: everyday conversations, or official ETS preparation for the TOEIC® Speaking test, with instant feedback.',
-    meta: [['Platforms', 'Website, mobile app']],
+    meta: [
+      ['Role', 'Product Designer'],
+      ['Platforms', 'Website, mobile app'],
+    ],
+    via: 'Contrast\u00a0UX',
     link: { label: 'toeicpal.com', href: 'https://toeicpal.com/' },
     media: [
       { ...m('web', 1280, 800, ['toeic-0', 'The toeic.pal website: Master spoken English with your personal AI tutor']), video: 'toeic-web' },
@@ -197,6 +205,7 @@ export const WORK: readonly WorkProject[] = [
       ['Role', 'Senior UX/UI Designer'],
       ['Platforms', 'Web, mobile'],
     ],
+    via: 'Forcoda × M&T\u00a0Bank',
     media: [
       m('web', 1600, 1000, ['nota-0', 'The Nota dashboard: untagged transactions']),
       m('phone', 640, 1379, ['nota-1', 'Nota on mobile: business checking']),
@@ -208,9 +217,10 @@ export const WORK: readonly WorkProject[] = [
     name: 'Roomistry',
     body: 'An AI roommate-matching app for students and young adults. Calm, friendly and illustrated, so finding someone to live with feels safe.',
     meta: [
-      ['Role', 'Lead UX/UI Designer, Forcoda'],
+      ['Role', 'Lead UX/UI Designer'],
       ['Platform', 'Mobile app'],
     ],
+    via: 'Forcoda',
     media: [
       m(
         'phone',
@@ -232,9 +242,10 @@ export const WORK: readonly WorkProject[] = [
     name: 'Hello Audio',
     body: 'A home for podcast and audio creators: upload episodes, organise and publish feeds, add listeners. Designed step by step, from empathy to testing.',
     meta: [
-      ['Role', 'Lead UX/UI Designer, Forcoda'],
+      ['Role', 'Lead UX/UI Designer'],
       ['Platforms', 'Web, mobile'],
     ],
+    via: 'Forcoda',
     media: [
       m('web', 1600, 1000, ['hello-audio-0', 'Hello Audio: managing a private feed']),
       m('phone', 640, 1387, ['hello-audio-1', 'Hello Audio on mobile: the feed']),
@@ -246,9 +257,10 @@ export const WORK: readonly WorkProject[] = [
     name: 'Studious',
     body: 'Study preparation with AI coaching: daily questions, lessons and progress, on the web and on the phone.',
     meta: [
-      ['Role', 'Lead UX/UI Designer, Forcoda'],
+      ['Role', 'Lead UX/UI Designer'],
       ['Platforms', 'Web, mobile'],
     ],
+    via: 'Forcoda',
     media: [
       m('web', 1600, 921, ['studious-0', 'The Studious dashboard: daily questions and progress']),
       m(
@@ -266,7 +278,11 @@ export const WORK: readonly WorkProject[] = [
     tint: '#7b5cff',
     name: 'GrowthOptix',
     body: 'A growth dashboard: clicks, leads, sales and traffic sources at a glance, in light and in dark.',
-    meta: [['Platform', 'Web app']],
+    meta: [
+      ['Role', 'Product Designer'],
+      ['Platform', 'Web app'],
+    ],
+    via: 'Contrast\u00a0UX',
     link: { label: 'growthoptix.com', href: 'https://www.growthoptix.com/' },
     media: [
       // light and dark: the theme flips from the sun/moon switch in the sidebar
