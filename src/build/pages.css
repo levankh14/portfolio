@@ -191,24 +191,11 @@
 .pg-pick-page {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 7px;
   font-size: 14px;
   font-weight: 650;
   line-height: 1.15;
   white-space: nowrap;
-}
-.pg-chev {
-  width: 10px;
-  height: 10px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 160ms var(--ease-out);
-}
-.pg-pick[aria-expanded='true'] .pg-chev {
-  transform: rotate(180deg);
 }
 /* phone: the file bar's name */
 .pg-pick-bar {
@@ -280,4 +267,10 @@
     width: 28px;
     height: 26px;
   }
+}
+/* the picker's square: a touch smaller than the list's */
+.pg-pick .pg-sq {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
 }

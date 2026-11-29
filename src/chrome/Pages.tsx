@@ -16,8 +16,21 @@ import { MomoMark } from './Icons'
 function usePage() {
   const [cur, setCur] = useState(() => chapterCh.get() || pageOfHash(location.hash))
   useEffect(() => {
-    const off = chapterCh.sub(setCur)
-    const onGo = (e: Event) => setCur((e as CustomEvent<number>).detail)
+    // after a click the story flies through the boards in between: hold the
+    // target until the camera gets there (or the flight is surely over), so the
+    // highlight doesn't flash through every page on the way
+    let target = -1
+    let until = 0
+    const off = chapterCh.sub((i) => {
+      if (target >= 0 && i !== target && performance.now() < until) return
+      target = -1
+      setCur(i)
+    })
+    const onGo = (e: Event) => {
+      target = (e as CustomEvent<number>).detail
+      until = performance.now() + 1900
+      setCur(target)
+    }
     const onHash = () => setCur(pageOfHash(location.hash))
     window.addEventListener('pg:go', onGo)
     window.addEventListener('popstate', onHash)
@@ -107,12 +120,14 @@ export function PagePicker({ variant }: { variant: 'bar' | 'card' }) {
   const [isOpen, setOpen] = useState(false)
   const btnRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
+  // opened from the keyboard: focus moves into the list, on the current page
+  // (a tap shows no ring)
+  const byKey = useRef(false)
   const id = useId()
 
   useEffect(() => {
     if (!isOpen) return
-    // first item focused, so the keyboard lands in the list
-    menuRef.current?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true })
+    if (byKey.current) menuRef.current?.querySelector<HTMLElement>('[aria-current="page"], a')?.focus({ preventScroll: true })
     const close = (back?: boolean) => {
       setOpen(false)
       if (back) btnRef.current?.focus({ preventScroll: true })
@@ -136,16 +151,21 @@ export function PagePicker({ variant }: { variant: 'bar' | 'card' }) {
   const page = PAGES[cur] ?? PAGES[0]
   return (
     <>
-      <button ref={btnRef} type="button" className={`pg-pick pg-pick-${variant}`} aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen((o) => !o)}>
+      <button ref={btnRef} type="button" className={`pg-pick pg-pick-${variant}`} aria-expanded={isOpen}
+        aria-controls={id}
+        onClick={(e) => {
+          byKey.current = e.detail === 0
+          setOpen((o) => !o)
+        }}
+      >
         {variant === 'bar' && <MomoMark />}
         <span className="pg-pick-t">
           {variant === 'bar' && <span className="pg-pick-file">Monika.Adeishvili</span>}
           <span className="pg-pick-page">
+            {/* the page's own colour square, in place of a dropdown arrow */}
+            <i className="pg-sq" style={{ background: page.color }} aria-hidden="true" />
             <span className="sr-only">Page: </span>
             {page.label}
-            <svg className="pg-chev" viewBox="0 0 10 10" aria-hidden="true">
-              <path d="M2 3.5 5 6.5 8 3.5" />
-            </svg>
           </span>
         </span>
       </button>
